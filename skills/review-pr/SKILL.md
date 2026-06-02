@@ -1,5 +1,5 @@
 ---
-name: pr-review
+name: review-pr
 description: Review a pull request thoroughly and post inline comments. Use this when asked to review a PR, pull request, or code review on Azure DevOps.
 ---
 

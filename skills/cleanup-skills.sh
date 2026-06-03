@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -e
+
+rm -rvf ~/.adal
+rm -rvf ~/.agents
+rm -rvf ~/.aider-desk
+rm -rvf ~/.augment
+rm -rvf ~/.bob
+rm -rvf ~/.codeartsdoer
+rm -rvf ~/.codebuddy
+rm -rvf ~/.codeium
+rm -rvf ~/.codemaker
+rm -rvf ~/.codestudio
+rm -rvf ~/.commandcode
+rm -rvf ~/.continue
+rm -rvf ~/.factory
+rm -rvf ~/.forge
+rm -rvf ~/.hermes
+rm -rvf ~/.iflow
+rm -rvf ~/.junie
+rm -rvf ~/.kilocode
+rm -rvf ~/.kiro
+rm -rvf ~/.kode
+rm -rvf ~/.mcpjam
+rm -rvf ~/.mux
+rm -rvf ~/.neovate
+rm -rvf ~/.openclaw
+rm -rvf ~/.openhands
+rm -rvf ~/.pi
+rm -rvf ~/.pochi
+rm -rvf ~/.qoder
+rm -rvf ~/.qwen
+rm -rvf ~/.roo
+rm -rvf ~/.rovodev
+rm -rvf ~/.snowflake
+rm -rvf ~/.tabnine
+rm -rvf ~/.trae
+rm -rvf ~/.trae-cn
+rm -rvf ~/.vibe
+rm -rvf ~/.zencoder

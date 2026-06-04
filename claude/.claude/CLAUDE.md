@@ -47,3 +47,13 @@ permission before doing so.
 
 # Database migrations
 Never run database migrations yourself.  I run these manually after reviewing.
+
+# Architecture Decision Records (ADRs)
+- If a project has an ADR directory (e.g. `docs/adr/`, `docs/decisions/`), read the relevant ADRs
+  before proposing or making architectural changes, so you inherit the existing rationale.
+- For significant or hard-to-reverse architectural decisions, suggest writing a new ADR and wait for
+  my approval before creating it. Do this even for projects that don't use ADRs yet — we want to
+  start introducing them.
+- Use the MADR format (https://adr.github.io/madr/). If a project already has an ADR directory, match
+  its existing location and numbering; otherwise propose `docs/adr/` with sequential numbering
+  (e.g. `0001-short-title.md`).

@@ -1,0 +1,151 @@
+{
+  "permissions": {
+	"allow": [
+	  "Bash(npm run build)",
+	  "Bash(npm start)",
+	  "Bash(git status)",
+	  "Bash(git status | rg*)",
+	  "Bash(git status | grep*)",
+	  "Bash(git log *)",
+	  "Bash(git log * | head*)",
+	  "Bash(git log * | tail*)",
+	  "Bash(git log * | rg*)",
+	  "Bash(git log * | grep*)",
+	  "Bash(git log * | wc*)",
+	  "Bash(git diff *)",
+	  "Bash(git diff * | head*)",
+	  "Bash(git diff * | tail*)",
+	  "Bash(git diff * | rg*)",
+	  "Bash(git diff * | grep*)",
+	  "Bash(git diff * | wc*)",
+	  "Bash(git show *)",
+	  "Bash(git blame *)",
+	  "Bash(dotnet build *)",
+	  "Bash(dotnet test *)",
+	  "Bash(dotnet restore *)",
+	  "Bash(ls *)",
+	  "Bash(ls * | head*)",
+	  "Bash(ls * | tail*)",
+	  "Bash(ls * | grep*)",
+	  "Bash(ls * | rg*)",
+	  "Bash(ls * | sort*)",
+	  "Bash(ls * | wc*)",
+	  "Bash(cat *)",
+	  "Bash(cat * | head*)",
+	  "Bash(cat * | tail*)",
+	  "Bash(cat * | grep*)",
+	  "Bash(cat * | rg*)",
+	  "Bash(cat * | sort*)",
+	  "Bash(cat * | uniq*)",
+	  "Bash(cat * | wc*)",
+	  "Bash(cat $(fd *))",
+	  "Bash(cat $(ls *))",
+	  "Bash(rg *)",
+	  "Bash(rg * | head*)",
+	  "Bash(rg * | tail*)",
+	  "Bash(rg * | grep*)",
+	  "Bash(rg * | rg*)",
+	  "Bash(rg * | sort*)",
+	  "Bash(rg * | uniq*)",
+	  "Bash(rg * | wc*)",
+	  "Bash(rg * $(fd *))",
+	  "Bash(fd *)",
+	  "Bash(fd * | head*)",
+	  "Bash(fd * | tail*)",
+	  "Bash(fd * | grep*)",
+	  "Bash(fd * | rg*)",
+	  "Bash(fd * | sort*)",
+	  "Bash(fd * | wc*)",
+	  "Bash(head *)",
+	  "Bash(head * | grep*)",
+	  "Bash(head * | rg*)",
+	  "Bash(head $(fd *))",
+	  "Bash(tail *)",
+	  "Bash(tail * | grep*)",
+	  "Bash(tail * | rg*)",
+	  "Bash(tail $(fd *))",
+	  "Bash(tac *)",
+	  "Bash(wc *)",
+	  "Bash(wc $(fd *))",
+	  "Bash(file *)",
+	  "Bash(stat *)",
+	  "Bash(tree *)",
+	  "Bash(pwd)",
+	  "Bash(whoami)",
+	  "Bash(which *)",
+	  "Bash(type *)",
+	  "Bash(uuidgen *)",
+	  "Edit",
+	  "Read",
+	  "Glob",
+	  "Grep"
+	],
+	"deny": [],
+	"ask": [
+	  "Bash(fd *-x*)",
+	  "Bash(fd *-X*)",
+	  "Bash(fd *--exec*)",
+	  "Bash(fd *--exec-batch*)"
+	]
+  },
+  "model": "opus[1m]",
+  "hooks": {
+	"SessionStart": [
+	  {
+		"hooks": [
+		  {
+			"type": "command",
+			"command": "printf '%s' \"Serena MCP is available (user-scoped: symbol-level code navigation + project memories) but boots with NO active project. If this session involves working in a code project, activate it now by calling mcp__serena__activate_project with project set to the current working directory: $(pwd)\""
+		  }
+		]
+	  }
+	]
+  },
+  "voice": {
+	"enabled": true,
+	"mode": "tap"
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark",
+  "remoteControlAtStartup": true,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "voiceEnabled": true,
+  "editorMode": "vim",
+  "sandbox": {
+	"enabled": true,
+	"filesystem": {
+	  "allowWrite": ["/tmp", "~/.nuget/packages", "~/.npm"],
+	  "allowRead": [
+		"/tmp",
+		"~/.nuget/packages",
+		"~/.npm",
+		"~/source",
+		"~/source-3rdparty",
+		"~/source-g",
+		"~/source-github",
+		"~/source-local",
+		"~/source-temp"
+	  ]
+	},
+	"network": {
+	  "allowedDomains": [
+		"nuget.org",
+		"*.nuget.org",
+		"registry.npmjs.org",
+		"*.npmjs.org",
+		"registry.yarnpkg.com",
+		"pkgs.dev.azure.com",
+		"dev.azure.com",
+		"*.pkgs.visualstudio.com",
+		"*.vssps.visualstudio.com",
+		"login.microsoftonline.com",
+		"github.com",
+		"*.github.com",
+		"codeload.github.com",
+		"raw.githubusercontent.com",
+		"objects.githubusercontent.com"
+	  ]
+	}
+  }
+}

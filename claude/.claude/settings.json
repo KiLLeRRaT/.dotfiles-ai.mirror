@@ -62,7 +62,9 @@
 				"*.github.com",
 				"codeload.github.com",
 				"raw.githubusercontent.com",
-				"objects.githubusercontent.com"
+				"objects.githubusercontent.com",
+				"*.devlocal",
+				"kiwirailb2c*.b2clogin.com"
 			]
 		}
 	}

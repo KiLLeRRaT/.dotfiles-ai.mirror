@@ -4,6 +4,14 @@
   commit without signing by using `git commit --no-gpg-sign` for that commit.  Do keep track of
     those commits so that we can amend and sign them later.
 
+# Staging
+- Never stage any files without my approval.  If you want to stage a file, ask me first.  If I
+approve, stage it and then show me the staged.
+
+# Serena and LSP
+- Check if Serena MCP is available and make use of it.  If it's not yet initialised, ask me and we
+can initialise it.  If it's not yet activated, do activate it and make use of it.
+
 # Shell tool preferences
 - Prefer `fd` over `find` for file searches.
 - Prefer `rg` (ripgrep) over `grep` for text searches.
@@ -57,3 +65,5 @@ Never run database migrations yourself.  I run these manually after reviewing.
 - Use the MADR format (https://adr.github.io/madr/). If a project already has an ADR directory, match
   its existing location and numbering; otherwise propose `docs/adr/` with sequential numbering
   (e.g. `0001-short-title.md`).
+
+@RTK.md

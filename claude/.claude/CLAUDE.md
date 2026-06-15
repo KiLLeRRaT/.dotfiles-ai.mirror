@@ -66,4 +66,13 @@ Never run database migrations yourself.  I run these manually after reviewing.
   its existing location and numbering; otherwise propose `docs/adr/` with sequential numbering
   (e.g. `0001-short-title.md`).
 
+# SQL Databases
+You can use sqlcmd or psql to query the databases.  You may find the connection strings you need in
+a Migrate.sh file in the *.Database.Migrator project directory.
+
+IMPORTANT: Only perform read-only queries. DO NOT perform any write operations, including updates,
+inserts, deletes, or schema changes. If you need to make any changes to the database, please provide
+me the SQL and I will run it myself.
+
+
 @RTK.md

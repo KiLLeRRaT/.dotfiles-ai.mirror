@@ -1,11 +1,18 @@
 {
+  "env": {
+    "FORCE_COLOR": "3"
+  },
   "permissions": {
-    "allow": [],
+    "allow": [
+      "mcp__serena__*",
+      "mcp__headroom__*"
+    ],
     "deny": [],
     "ask": [
       "Bash(git push *)"
     ]
   },
+  "model": "sonnet",
   "hooks": {
     "SessionStart": [
       {
@@ -28,6 +35,18 @@
         ]
       }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "oh-my-posh --config ~/.omp/themes/tokyonight-claude.omp.yaml claude",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "csharp-lsp@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "kotlin-lsp@claude-plugins-official": true
   },
   "sandbox": {
     "enabled": true,

@@ -21,14 +21,9 @@ Read from the user's request:
 - **base branch** (optional): default the repo's main branch (usually `master`).
 
 ## Branch naming convention
-Format: `<type>/<yyyymmdd>_<initials>_<feature-name>`
-- `feature-name` is lowercased, spaces → dashes (`-`), stripped of other punctuation.
-- Use today's date (`yyyymmdd`).
-- Example: `feature/20260603_ag_portal-tile-content-json`
-
-**Casing-conflict rule:** before creating, list existing branches. If a branch
-directory prefix already exists with different casing (e.g. `Feature/`), reuse
-that casing rather than creating a near-duplicate (`feature/`).
+Use the `branch-naming` skill to compute the branch name (format, defaults,
+and the casing-conflict rule against existing branches) — don't restate its
+rules here.
 
 ## Worktree path
 `<parent-of-repo>/<repo-dir-name>.<feature-name-slug>`

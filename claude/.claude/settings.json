@@ -1,11 +1,20 @@
 {
   "env": {
-    "FORCE_COLOR": "3"
+    "FORCE_COLOR": "3",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_NOLOGO": "1"
   },
   "permissions": {
     "allow": [
       "mcp__serena__*",
-      "mcp__headroom__*"
+      "mcp__headroom__*",
+      "Bash(rg:*)",
+      "Bash(fd:*)",
+      "Bash(tmux capture-pane *)",
+      "Bash(tmux show *)",
+      "mcp__ado__pipelines_get_build_log_by_id",
+      "mcp__ado__pipelines_get_build_log",
+      "mcp__ado__pipelines_get_build_status"
     ],
     "deny": [],
     "ask": [
@@ -50,6 +59,7 @@
   },
   "sandbox": {
     "enabled": true,
+    "autoAllowBashIfSandboxed": true,
     "network": {
       "allowedDomains": [
         "nuget.org",
@@ -74,8 +84,21 @@
     "filesystem": {
       "allowWrite": [
         "/tmp",
-        "~/.nuget/packages",
-        "~/.npm"
+        "~/.nuget",
+        "~/.npm",
+        "~/.dotnet",
+        "~/.local/share/NuGet",
+        "~/.microsoft",
+        "~/.cache/dotnet_bundle_extract",
+        "~/source",
+        "~/source-3rdparty",
+        "~/source-g",
+        "~/source-github",
+        "~/source-local",
+        "~/source-temp"
+      ],
+      "denyWrite": [
+        "~/.dotnet/tools"
       ],
       "allowRead": [
         "/tmp",

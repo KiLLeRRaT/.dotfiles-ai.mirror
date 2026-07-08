@@ -16,6 +16,11 @@ can initialise it.  If it's not yet activated, do activate it and make use of it
 # Shell tool preferences
 - Prefer `fd` over `find` for file searches.
 - Prefer `rg` (ripgrep) over `grep` for text searches.
+- Do NOT combine a leading `cd` with a write or a redirection (`>`, `>>`, `2>`, tee, etc.) in a
+  single compound Bash command — it trips a "path resolution bypass" guard that forces a manual
+  approval prompt, even for harmless redirects like `2>/dev/null`. Instead: use absolute paths and
+  drop the `cd`, or change directory in a separate Bash call (the working directory persists between
+  calls). Plain `cd …; grep …` chains with no redirect/write are fine.
 
 # Proactive skill suggestion & creation
 While working, if you identify a complex, multi-step, or highly specific task we perform that would

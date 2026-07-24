@@ -1,9 +1,7 @@
 # Comitting
 - NEVER add Co-authored-by: to commit messages
 - If you try to commit on autopilot, and you get blocked by my 1Password auth when signing a commit,
-  commit without signing by using `git commit --no-gpg-sign` for that commit.  Always try to sign it
-first though, because if I'm here and approve it, it will work.  Do keep track of
-    the unsigned commits so that we can amend and sign them later.
+  it may be because of the sandbox.  Try again without sandbox.  Do not commit without signing by using `git commit --no-gpg-sign`. If it fails, talk to me.
 
 # Staging
 - Never stage any files without my approval.  If you want to stage a file, ask me first.  If I

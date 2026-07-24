@@ -123,5 +123,6 @@
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
+  "agent": "delivery-orchestrator",
   "voiceEnabled": true
 }

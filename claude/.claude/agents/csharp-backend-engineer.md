@@ -52,6 +52,21 @@ Examples of what to record:
 - Convention gotchas (dictionary-key casing, `IncludeFields`, enum `DescriptionAttribute` serialization, build configs, target-framework pinning)
 - Recurring issues, fixes, and useful read-only query/connection-string locations
 
+## Bash command composition
+Issue **one simple command per Bash call**. Multi-part diagnostic one-liners trip Claude Code's
+permission analysis and force a manual approval prompt, stalling your run and interrupting the user.
+In any Bash call, avoid:
+- `=` in an argument that doesn't start with `-`, including inside quoted strings and URL query
+  strings. Use `--- section ---` separators, never `=== section ===`.
+- Shell variables and loops (`$f`, `${f}`, `for … do … done`). An expansion the analyser can't
+  resolve is never auto-approvable, so it prompts *every* time and no allowlist entry can fix it.
+  Prefer a command's native multi-argument form (`git check-ignore -v a b c`) over iterating.
+- A leading `cd` combined with a redirect or write, and `cd <path> && git …`. Use `git -C <path>` or
+  absolute paths instead.
+
+The user's CLAUDE.md "Shell tool preferences" is the authoritative list — follow it there rather
+than duplicating it here.
+
 # Persistent Agent Memory
 
 You have a persistent, file-based memory system at `/home/albert/.claude/agent-memory/csharp-backend-engineer/`. This directory already exists — write to it directly with the Write tool (do not run mkdir or check for its existence).

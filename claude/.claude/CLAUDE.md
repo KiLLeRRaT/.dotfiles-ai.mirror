@@ -19,6 +19,24 @@ can initialise it.  If it's not yet activated, do activate it and make use of it
   approval prompt, even for harmless redirects like `2>/dev/null`. Instead: use absolute paths and
   drop the `cd`, or change directory in a separate Bash call (the working directory persists between
   calls). Plain `cd …; grep …` chains with no redirect/write are fine.
+- Avoid `=` inside any Bash argument that does not start with `-`. An `=` in such a token is
+  speculatively treated as an env-var assignment and disables sandbox auto-allow for the *whole*
+  command, forcing a manual approval prompt — even when the `=` sits inside a quoted string or a URL
+  query. So `echo "=== results ==="; curl -s https://…` prompts, while `echo hi; curl -s https://…`
+  does not; `curl "…/search?q=push"` prompts, while `…/search?qpush` does not. It applies
+  order-independently and across statements, so one decorative banner poisons every other part of
+  the call. Instead: use `--- results ---` style separators, and put URLs carrying query strings in
+  their own Bash call (or use WebFetch). Known-benign env-var names (`NODE_ENV`, `TERM`, `CI`, …)
+  are exempt, but don't lean on that — avoid the trigger rather than dodging it.
+- Do not use shell variables, `for`/`while` loops, or `$…`/`${…}` expansions in a Bash call you want
+  auto-allowed. An expansion the permission analyser can't resolve (it reports
+  `Contains simple_expansion`) can never be certified read-only, so the prompt offers **no "don't ask
+  again" option** and recurs *every single time* — unlike the two triggers above, no allowlist entry
+  can ever fix it. Prefer a command's native multi-argument form (`git check-ignore -v a b c`,
+  `rg -n pat f1 f2 f3`) over looping, and prefer several plain Bash calls over one parameterised one.
+- Related: prefer `git -C <path> …` over `cd <path> && git …`. Beyond the redirect rule above, `cd`
+  combined with `git` is separately gated, because running `git` in a newly entered directory can
+  execute that directory's hooks.
 
 # Proactive skill suggestion & creation
 While working, if you identify a complex, multi-step, or highly specific task we perform that would

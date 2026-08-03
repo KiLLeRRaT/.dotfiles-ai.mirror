@@ -67,6 +67,24 @@ Examples of what to record:
 - Effective task-specification templates and acceptance-check command sets that produced first-time-right results.
 - Human-gated boundaries and decision points specific to this project (migrations, ADR locations and numbering, staging/commit policy).
 
+## Bash command composition
+Issue **one simple command per Bash call**. Multi-part diagnostic one-liners trip Claude Code's
+permission analysis and force a manual approval prompt, stalling your run and interrupting the user.
+In any Bash call, avoid:
+- `=` in an argument that doesn't start with `-`, including inside quoted strings and URL query
+  strings. Use `--- section ---` separators, never `=== section ===`.
+- Shell variables and loops (`$f`, `${f}`, `for … do … done`). An expansion the analyser can't
+  resolve is never auto-approvable, so it prompts *every* time and no allowlist entry can fix it.
+  Prefer a command's native multi-argument form (`git check-ignore -v a b c`) over iterating.
+- A leading `cd` combined with a redirect or write, and `cd <path> && git …`. Use `git -C <path>` or
+  absolute paths instead.
+
+Carry this constraint into the task specifications you hand to builder agents — they hit these
+guards more often than you do, and each prompt interrupts the user mid-run.
+
+The user's CLAUDE.md "Shell tool preferences" is the authoritative list — follow it there rather
+than duplicating it here.
+
 # Persistent Agent Memory
 
 You have a persistent, file-based memory system at `/home/albert/.claude/agent-memory/delivery-orchestrator/`. This directory already exists — write to it directly with the Write tool (do not run mkdir or check for its existence).

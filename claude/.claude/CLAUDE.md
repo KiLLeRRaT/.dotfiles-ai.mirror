@@ -38,6 +38,10 @@ can initialise it.  If it's not yet activated, do activate it and make use of it
   combined with `git` is separately gated, because running `git` in a newly entered directory can
   execute that directory's hooks.
 
+# Proactive project level CLAUDE.md suggestion & creation
+If a project does not have a `CLAUDE.md` file, and you notice that it would benefit from one, suggest
+it to me at the very start of the conversation.
+
 # Proactive skill suggestion & creation
 While working, if you identify a complex, multi-step, or highly specific task we perform that would
 benefit from being formalized into a reusable skill for future work, suggest it to me at the very

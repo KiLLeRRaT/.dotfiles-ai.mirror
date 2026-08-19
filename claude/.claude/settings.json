@@ -113,6 +113,7 @@
       ]
     }
   },
+  "agent": "delivery-orchestrator",
   "voice": {
     "enabled": true,
     "mode": "tap"
@@ -123,6 +124,44 @@
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "agent": "delivery-orchestrator",
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: 1Password CLI (`op read`) — seen in config scan",
+      "**Default / protected branches**: not queryable here (no git remote configured for this repo)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo and its remote(s) only (no additional orgs configured) — as scoped by the Trusted repo and Repository visibility entries above",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: pkgs.dev.azure.com, sandfield.pkgs.visualstudio.com, npm.fontawesome.com, repo.platform.here.com (from Package registry hosts config scan)",
+      "**Sensitive data locations & audiences**: `.env`, `.env.DEV`, `.env.PROD`, `.env.dev`, `.env.uat`, `.env.prod`, `client_secrets.json`, `secrets.json.example`, `App.prod.config`, `web.prod.config`, `IntegrationLayer_prod_v1.json` and similar files under sibling Sandfield/KR/SAL/TNS/NZGRA/SW project trees found via filename scan; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: The git repository the agent started in (its working directory: /home/albert/source) — no remotes are configured, so scope is limited to this local working tree only",
+      "**Org-specific CLIs**: sqlcmd, dotnet, fd (from per-project Bash usage; sqlcmd used heavily for SQL Server database queries — read-only per CLAUDE.md policy)",
+      "**Routine under <user>/ prefix**: None configured"
+    ],
+    "allow": [
+      "$defaults",
+      "Bash(sqlcmd:* SELECT*)",
+      "Bash(fd:*)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(sqlcmd:* DELETE*)",
+      "Bash(sqlcmd:* DROP*)",
+      "Bash(sqlcmd:* UPDATE*)"
+    ]
+  }
 }

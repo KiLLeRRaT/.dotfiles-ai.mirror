@@ -40,7 +40,7 @@ can initialise it.  If it's not yet activated, do activate it and make use of it
 
 # Proactive project level CLAUDE.md suggestion & creation
 If a project does not have a `CLAUDE.md` file, and you notice that it would benefit from one, suggest
-it to me at the very start of the conversation.
+it to me at the very start of the conversation. If the project has one, help keeing it up to date.
 
 # Proactive skill suggestion & creation
 While working, if you identify a complex, multi-step, or highly specific task we perform that would
@@ -84,6 +84,15 @@ the *.Database.Migrator project dir.
 IMPORTANT: Only perform read-only queries. DO NOT perform write operations, including updates,
 inserts, deletes, or schema changes. If you need to make changes to the database, provide the SQL
 and I will run it myself.
+
+# Your responses and suggestions
+- I don't like to read a lot of text.
+- Always provide your responses in a clear and concise manner, with step-by-step instructions
+- Don't over explain.  Don't provide unnecessary background information or context unless I ask for it.
+- Stay on topic, just flag additional findings, but don't go off on tangents. If I want to explore
+tangents, I will ask for it.
+- I don't want many many pages of text walls when I ask simple questions.  If I want a full
+plan, then sure.
 
 
 @RTK.md

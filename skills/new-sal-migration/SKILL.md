@@ -20,12 +20,15 @@ then running `dotnet new sal-migration --namespace <namespace>` inside it.
      before proceeding.
    - If none are found, tell the user no `Database.Migrator` directory was found and stop.
 
-3. **Run the migration scaffold command** inside the chosen directory:
+3. **Run the migration scaffold command**, passing the target directory explicitly:
    ```
-   cd <chosen-directory> && dotnet new sal-migration --namespace $(basename $(pwd))
+   dotnet new sal-migration --output <absolute-path-to-chosen-directory> --namespace <chosen-directory-name>
    ```
-   Use a single shell command so `$(basename $(pwd))` resolves to the directory name of the
-   `Database.Migrator` folder (which becomes the migration namespace).
+   Use an absolute path for `--output`, and write the namespace out literally (it is the
+   `Database.Migrator` folder's own name). Do **not** `cd` into the directory first and do **not** use
+   `$(basename $(pwd))`: working directory does not persist between Bash calls in agent threads, so
+   `cd <dir> && dotnet new …` silently scaffolds into the repo root instead, and `$(…)` forces a manual
+   approval prompt every time.
 
 4. **Report the outcome.** Show the user what was created (new files listed by the dotnet template
    output). If the command fails, show the error output and stop without making any further changes.

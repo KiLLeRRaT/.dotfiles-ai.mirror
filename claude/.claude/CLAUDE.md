@@ -14,6 +14,8 @@ can initialise it.  If it's not yet activated, do activate it and make use of it
 # Shell tool preferences
 - Prefer `fd` over `find` for file searches.
 - Prefer `rg` (ripgrep) over `grep` for text searches.
+    - Never use rg -r; -r is --replace, not recursive, and silently rewrites matches in the output.
+      Use rg -n. For a genuine replace, spell it --replace.
 - Do NOT combine a leading `cd` with a write or a redirection (`>`, `>>`, `2>`, tee, etc.) in a
   single compound Bash command — it trips a "path resolution bypass" guard that forces a manual
   approval prompt, even for harmless redirects like `2>/dev/null`. Instead: use absolute paths and

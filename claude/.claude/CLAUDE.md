@@ -69,6 +69,45 @@ permission before doing so.
 # Database migrations
 Never run database migrations yourself.  I run these manually after reviewing.
 
+## FluentMigrator: Fluent API first, then ScriptsUp/ScriptsDown, and only tiny Execute.Sql
+In Sandfield `*.Database.Migrator` projects, choose the migration body in this order.
+
+1. **Default: the Fluent API in `Migration.cs`.** `Create.Table(...).InSchema(...)`,
+   `Alter.Table(...).AddColumn(...)`, `Create.Index(...)`, `Create.UniqueConstraint(...)`,
+   `Insert.IntoTable(...).Row(...)`, `Delete.FromTable(...).Row(...)`,
+   `Update.Table(...).Set(...).Where(...)`. For tables, columns, indexes, constraints and simple
+   data changes this is far cleaner and clearer than SQL. `RawSql.Insert("GETDATE()")` works inside
+   `Set`/`WithDefaultValue`, so audit columns are no reason to drop to SQL. Canonical example:
+   `TIL.Orca/Source/Sandfield.TIL.Orca.Database.Migrator/2026/04/202604021609/Migration.cs`.
+
+2. **`Execute.Sql` only for a genuine one- or two-liner.** Permitted when ALL of these hold:
+   - it is a *single* statement that the Fluent API cannot express at all — `GRANT`/`REVOKE`
+     (FluentMigrator models schema and data, not permissions), `DROP PROC`, `sp_rename`;
+   - it fits on one line inside a plain `"..."` literal within the 100-column limit;
+   - an XML doc comment on the class says *why* Fluent can't express it, so it reads as a decision
+     rather than laziness.
+
+   **The moment the SQL needs a verbatim literal (`@"` or `"""`), it is too long for
+   `Execute.Sql`** — that is the hard trigger. Example of correct use:
+   `.../2026/08/202608111001/Migration.cs`.
+
+3. **Everything else goes in embedded scripts.** Create a `ScriptsUp/` folder (and `ScriptsDown/`
+   when the change is reversible) next to `Migration.cs`, and call `UpEmbeddedScriptsUp()` in `Up()`
+   / `ExecuteEmbeddedResources("ScriptsDown")` in `Down()`. Use this for multi-statement batches,
+   anything needing `SCOPE_IDENTITY()` for parent/child seeding (application context → application →
+   security context → permission), `DELETE`/`UPDATE` with a `JOIN`, cursors, dynamic SQL, or any
+   `IF`/`BEGIN` control flow. Example: `.../2026/08/202608141447/Migration.cs`.
+   `.sql` files auto-embed by glob — never edit the csproj to add one.
+
+Do not produce a half-Fluent/half-SQL hybrid that is harder to read than either form. If the SQL
+half is longer than the Fluent half, move the SQL to `ScriptsUp/`.
+
+Stored procedures, functions and views keep their existing convention: one `.sql` file per object in
+`StoredProcedures/`, `Functions/`, `Views/`, picked up by `UpEmbeddedStoredProcedures()` and friends.
+Never inline a proc body into `Execute.Sql`.
+
+Dropping `IF NOT EXISTS` guards is fine — the migrator's version table gates re-execution.
+
 # Architecture Decision Records (ADRs)
 - If a project has an ADR directory (e.g. `docs/adr/`, `docs/decisions/`), read relevant ADRs
   before proposing architectural changes, so you inherit the existing rationale.

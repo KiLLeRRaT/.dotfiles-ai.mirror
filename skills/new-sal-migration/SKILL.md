@@ -32,3 +32,23 @@ then running `dotnet new sal-migration --namespace <namespace>` inside it.
 
 4. **Report the outcome.** Show the user what was created (new files listed by the dotnet template
    output). If the command fails, show the error output and stop without making any further changes.
+
+## Authoring the migration body
+
+Once scaffolded, follow the **"FluentMigrator: Fluent API first"** rule in the user's global
+`CLAUDE.md` ("Database migrations" section). In short:
+
+- **Fluent API in `Migration.cs`** for tables, columns, indexes, constraints, and simple
+  insert/update/delete.
+- **`Execute.Sql`** only for a single statement Fluent genuinely cannot express (`GRANT`/`REVOKE`,
+  `DROP PROC`, `sp_rename`) that fits on one line in a plain `"..."` literal. Needing `@"` or `"""`
+  means it is too long — that is the hard trigger.
+- **`ScriptsUp/` + `ScriptsDown/` embedded `.sql`** for everything else: multi-statement batches,
+  `SCOPE_IDENTITY()` chains, `DELETE`/`UPDATE` with a `JOIN`, control flow. Wire them with
+  `UpEmbeddedScriptsUp()` and `ExecuteEmbeddedResources("ScriptsDown")`. `.sql` auto-embeds by
+  glob — never edit the csproj.
+
+Verify all four places the timestamp appears agree (folder, namespace, class name,
+`[Migration(...)]`) and that it exceeds every existing timestamp in the tree, then build the migrator
+csproj on its own — it is often not a member of the app solution, so a solution build will not catch
+a broken `Migration.cs`. Never run the migration; hand the user the `MigrateUp.sh` command.

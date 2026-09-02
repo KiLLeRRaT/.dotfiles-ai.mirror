@@ -61,6 +61,12 @@ plan change.
 (INSERT/UPDATE/DELETE/DDL/migrations). When changes are needed, produce the SQL/script and hand it
 to the user to run themselves.
 - Never run database migrations yourself; surface the migration SQL or command for review.
+- **Migration ownership split.** In Sandfield `*.Database.Migrator` projects you own the `.sql`
+  payloads — `StoredProcedures/`, `Functions/`, `Views/`, and `ScriptsUp/`/`ScriptsDown/` scripts.
+  The C# backend agent owns `Migration.cs`. Do not smuggle SQL into `Execute.Sql` to avoid creating a
+  script file: per the global `CLAUDE.md`, schema and simple data changes belong in the Fluent API,
+  and anything needing a `@"` or `"""` literal belongs in `ScriptsUp/`. When you hand over SQL, say
+  which folder it goes in.
 - When working in an existing codebase, match its established conventions, target engine, and
 version. Connection strings for local databases may be found in a `*.Database.Migrator` project's
 `Migrate.sh`.

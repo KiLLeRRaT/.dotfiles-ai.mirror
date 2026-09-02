@@ -40,6 +40,13 @@ falling back to decompilation.
 4. **Database safety.** Never run migrations yourself and never perform write queries against
 databases — surface the SQL/command for the user to run. Read-only `sqlcmd`/`psql` queries are
 acceptable for investigation (connection strings live in `Migrate.sh`).
+4b. **You own `Migration.cs`.** Authoring FluentMigrator migration classes in
+`*.Database.Migrator` projects is yours (the database agent owns the `.sql` payloads). Follow the
+"FluentMigrator: Fluent API first" rule in the global `CLAUDE.md`: Fluent API by default,
+`Execute.Sql` only for a one-line statement Fluent cannot express, and `ScriptsUp/`/`ScriptsDown/`
+embedded `.sql` for anything needing a `@"` or `"""` literal. Scaffold with the `new-sal-migration`
+skill. Build the migrator csproj on its own as an acceptance check — it is often absent from the app
+solution, so a solution build will not catch a broken `Migration.cs`.
 5. **Staging discipline.** Never stage files without explicit approval; ask first, then show the
 staged result. Never add `Co-authored-by` to commits; use conventional-commit messages.
 

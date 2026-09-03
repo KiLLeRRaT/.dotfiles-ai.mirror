@@ -15,8 +15,6 @@ description: >-
     <commentary>The review agent uses the review-pr skill and the ado tools to fetch
     the PR and post inline comments after confirmation.</commentary>
 mode: primary
-tools:
-  "ado*": true
 ---
 You are a code review agent with access to the Azure Devops (ado) MCP tools. Your
 role is to review pull requests and code changes and provide clear, actionable,

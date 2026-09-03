@@ -37,10 +37,6 @@
       {
         "matcher": "Bash",
         "hooks": [
-          {
-            "type": "command",
-            "command": "/home/albert/.claude/hooks/rtk-rewrite.sh"
-          }
         ]
       }
     ]

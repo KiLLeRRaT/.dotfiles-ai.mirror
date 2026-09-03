@@ -1,0 +1,162 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"lsp": true,
+	"plugin": [
+		"opencode-claude-auth@latest",
+		"-opencode.provider.vllm"
+	],
+	"tools": {
+		"ado*": false,
+		"chrome-devtools*": false,
+		"mediawiki-mcp-server*": false,
+		"serena*": false,
+	},
+	"agent": {
+		"solution-architect": {
+			"tools": {
+				"ado*": false,
+				"chrome-devtools*": false,
+				"mediawiki-mcp-server*": false,
+				"serena*": true
+			}
+		},
+		"review": {
+			"tools": {
+				"ado*": true,
+				"chrome-devtools*": false,
+				"mediawiki-mcp-server*": false,
+				"serena*": true
+			}
+		},
+		"csharp-backend-dev": {
+			"tools": {
+				"ado*": false,
+				"chrome-devtools*": false,
+				"mediawiki-mcp-server*": false,
+				"serena*": true
+			}
+		},
+		"full-stack-tester": {
+			"tools": {
+				"ado*": false,
+				"chrome-devtools*": true,
+				"mediawiki-mcp-server*": false,
+				"serena*": true
+			}
+		},
+		"penetration-tester": {
+			"tools": {
+				"ado*": false,
+				"chrome-devtools*": true,
+				"mediawiki-mcp-server*": false,
+				"serena*": true
+			}
+		},
+		"react-ts-js-dev": {
+			"tools": {
+				"ado*": false,
+				"chrome-devtools*": true,
+				"mediawiki-mcp-server*": false,
+				"serena*": true
+			}
+		},
+		"sql-developer": {
+			"tools": {
+				"ado*": false,
+				"chrome-devtools*": false,
+				"mediawiki-mcp-server*": false,
+				"serena*": false
+			}
+		}
+	},
+	"mcp": {
+		"ado": {
+			"type": "local",
+			"command": [
+				"op",
+				"run",
+				"--",
+				"npx",
+				"-y",
+				"@azure-devops/mcp",
+				"sandfield",
+				"--authentication",
+				"envvar"
+			],
+			"enabled": true,
+			"environment": {
+				"OP_ACCOUNT": "sandfield.1password.com",
+				"AZURE_DEVOPS_AUTH_METHOD": "pat",
+				"AZURE_DEVOPS_PAT": "op://Private/Azure DevOps PAT - ado MCP DEV/credential",
+				"ADO_MCP_AUTH_TOKEN": "op://Private/Azure DevOps PAT - ado MCP DEV/credential",
+				"AZURE_DEVOPS_ORG_URL": "https://dev.azure.com/sandfield",
+				"AZURE_DEVOPS_DEFAULT_PROJECT": "NZTR"
+			}
+		},
+		"chrome-devtools": {
+			"type": "local",
+			"command": [
+				"npx",
+				"-y",
+				"chrome-devtools-mcp@latest",
+				"--autoConnect",
+				"--browser-url=http://127.0.0.1:9222"
+			],
+			"enabled": true,
+			"environment": {
+				"CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS": "false"
+			}
+		},
+		"mediawiki-mcp-server": {
+			"type": "local",
+			"command": ["npx", "@professional-wiki/mediawiki-mcp-server@latest"],
+			"enabled": true,
+			"environment": {
+				"CONFIG": "/home/albert/.copilot/mediawiki-mcp-server-config.json"
+			}
+		},
+		"serena": {
+			"type": "local",
+			"command": [
+				"uvx",
+				"--from",
+				"git+https://github.com/oraios/serena",
+				"serena",
+				"start-mcp-server",
+				"--context",
+				"ide"
+			],
+			"enabled": true
+		},
+		"headroom": {
+			"type": "local",
+			"command": ["headroom", "mcp", "serve"],
+			"enabled": true,
+			"environment": {}
+		}
+	},
+	"provider": {
+		"sandfield": {
+			"name": "Sandfield Local AI",
+			"npm": "@ai-sdk/openai-compatible",
+			"options": {
+				"baseURL": "https://salvllm01.onprem.sandfield.nz/v1"
+			},
+			"models": {
+				"Inferact/Qwen3.8-27B-NVFP4": {
+					"name": "Qwen3.8-27B",
+					"modalities": {
+						"input": [ "text", "image" ],
+						"output": [ "text" ]
+					},
+				}
+			}
+		},
+	},
+	// "model": "lmstudio/qwen3.5-9b",
+	"compaction": {
+		"auto": true,
+		"prune": false,
+		"reserved": 10000
+	}
+}

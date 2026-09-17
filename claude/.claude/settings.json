@@ -21,7 +21,7 @@
       "Bash(git push *)"
     ]
   },
-  "model": "sonnet",
+  "model": "claude-fable-5-1[1m]",
   "hooks": {
     "SessionStart": [
       {
@@ -36,8 +36,7 @@
     "PreToolUse": [
       {
         "matcher": "Bash",
-        "hooks": [
-        ]
+        "hooks": []
       }
     ]
   },
@@ -120,8 +119,18 @@
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true,
   "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(sqlcmd:* SELECT*)",
+      "Bash(fd:*)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(sqlcmd:* DELETE*)",
+      "Bash(sqlcmd:* DROP*)",
+      "Bash(sqlcmd:* UPDATE*)"
+    ],
     "environment": [
       "### Org-wide",
       "**Organization**: None configured",
@@ -147,17 +156,7 @@
       "**Trusted repo**: The git repository the agent started in (its working directory: /home/albert/source) — no remotes are configured, so scope is limited to this local working tree only",
       "**Org-specific CLIs**: sqlcmd, dotnet, fd (from per-project Bash usage; sqlcmd used heavily for SQL Server database queries — read-only per CLAUDE.md policy)",
       "**Routine under <user>/ prefix**: None configured"
-    ],
-    "allow": [
-      "$defaults",
-      "Bash(sqlcmd:* SELECT*)",
-      "Bash(fd:*)"
-    ],
-    "soft_deny": [
-      "$defaults",
-      "Bash(sqlcmd:* DELETE*)",
-      "Bash(sqlcmd:* DROP*)",
-      "Bash(sqlcmd:* UPDATE*)"
     ]
-  }
+  },
+  "voiceEnabled": true
 }

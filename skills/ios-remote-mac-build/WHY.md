@@ -38,7 +38,19 @@ Deliberately **one** skill rather than two: a subagent proposed a narrower
 `remote-mac-unsigned-ipa`, but splitting would duplicate the SSH and wrapper-script setup
 across both for no benefit.
 
-Physical-device installation is deliberately **out of scope**. It needs a paid Apple Developer
-account, and the QEMU USB-passthrough route was investigated exhaustively and abandoned —
-usbmuxd and QEMU cannot both hold the phone, and even with that resolved the device
-re-enumerates out from under QEMU's handle.
+Physical-device installation **is now in scope** (§3a), added 2026-09-15. The earlier note here
+said it had been "investigated exhaustively and abandoned" on two grounds, both of which turned
+out to be wrong:
+
+- *"Needs a paid Apple Developer account"* — it does not. A free Personal Team signs and
+  installs onto a physical device; the only cost is 7-day certificate expiry.
+- *"usbmuxd and QEMU cannot both hold the phone, and the device re-enumerates out from under
+  QEMU's handle"* — both are real problems with known fixes: mask the udev rule (not just the
+  service), and `guest-reset=false` plus a pre-set USB configuration. What actually blocked it
+  for a full session was neither: **every xHCI controller model silently drops bulk IN
+  transfers**, so the phone enumerates perfectly and then talks to nothing. `usb-ehci` fixes it.
+
+Worth keeping as a caution about *how* the wrong conclusion was reached: `ioreg -p IOUSB` lists
+devices but never interfaces, so a fully-working phone reads as interface-less, and that false
+reading anchored an hour of wrong diagnosis. The derivation and the full attach-mode matrix are
+in agent memory (`iphone-usb-passthrough-usbmuxd`) rather than duplicated here.

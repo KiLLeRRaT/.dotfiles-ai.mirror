@@ -14,14 +14,14 @@
       "Bash(tmux show *)",
       "mcp__ado__pipelines_get_build_log_by_id",
       "mcp__ado__pipelines_get_build_log",
-      "mcp__ado__pipelines_get_build_status"
+      "mcp__ado__pipelines_get_build_status",
+      "mcp__mediawiki-mcp-server__update-page"
     ],
     "deny": [],
     "ask": [
       "Bash(git push *)"
     ]
   },
-  "model": "claude-fable-5-1[1m]",
   "hooks": {
     "SessionStart": [
       {
@@ -29,6 +29,26 @@
           {
             "type": "command",
             "command": "printf '%s' \"Serena MCP is available (user-scoped: symbol-level code navigation + project memories) but boots with NO active project. If this session involves working in a code project, activate it now by calling mcp__serena__activate_project with project set to the current working directory: $(pwd)\""
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-track.sh'"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-cleanup.sh'"
           }
         ]
       }
@@ -50,7 +70,16 @@
     "lua-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
-    "kotlin-lsp@claude-plugins-official": true
+    "kotlin-lsp@claude-plugins-official": true,
+    "mediawiki-mcp-server@professional-wiki": true
+  },
+  "extraKnownMarketplaces": {
+    "professional-wiki": {
+      "source": {
+        "source": "github",
+        "repo": "ProfessionalWiki/MediaWiki-MCP-Server"
+      }
+    }
   },
   "sandbox": {
     "enabled": true,
@@ -85,6 +114,7 @@
         "~/.local/share/NuGet",
         "~/.microsoft",
         "~/.cache/dotnet_bundle_extract",
+        "/run/user/1000/.dotnet",
         "~/source",
         "~/source-3rdparty",
         "~/source-g",
@@ -109,9 +139,16 @@
     }
   },
   "agent": "delivery-orchestrator",
+  "pluginConfigs": {
+    "mediawiki-mcp-server@professional-wiki": {
+      "options": {
+        "configPath": "/home/albert/.copilot/mediawiki-mcp-server-config.json"
+      }
+    }
+  },
   "voice": {
     "enabled": true,
-    "mode": "tap"
+    "mode": "hold"
   },
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",

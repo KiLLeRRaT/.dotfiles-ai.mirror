@@ -56,9 +56,12 @@ Distilled from that guide:
   Frameworks`, `Needs ISMS Evaluation`, and the per-owner `Owner:<Full Name>` categories. Verify the
   current list with `search-page-by-prefix` on namespace 14 before you write. **Proposing a brand
   new category is a decision for the user, not for you.**
-- **Link generously.** Wikilink terms and keywords, **even when the target page does not exist yet** —
-  redlinks populate `Special:WantedPages` and are considered a feature here. But **link a term at
-  most once per major section**; over-linking is called out explicitly in the guide.
+- **Link generously to pages that exist.** Wikilink terms and keywords, but **link a term at most
+  once per major section**; over-linking is called out explicitly in the guide.
+- **Red links need the user's say-so.** A redlink to a page that is *already wanted* (some other
+  page already links to it) is fine — add it freely. A redlink that would be **newly introduced**
+  (no other page links to the missing target) adds clutter to `Special:WantedPages`; never create
+  one without explicit approval. See the red-link gate in the working method.
 - **Structured infoboxes** exist for common page types: `Template:ProjectInformationTable`,
   `Template:ToolInformationTable`, `Template:UserInfo`. If the page is a project, tool, or person,
   use the matching template — read the template page first to get its parameter names exactly right.
@@ -84,23 +87,35 @@ Distilled from that guide:
    render a diff with **`compare-pages` using `toText`**, which creates **no revision**. Verify the
    diff contains only the hunks you intend, each bounded by the unchanged context you expect. Use
    `parse-wikitext` when you need to confirm how new markup renders.
-5. **Hard gate — get approval before any write.** Show the user the proposed wikitext (or the diff)
-   and the exact edit summary, and **wait**. This applies to `create-page`, `update-page`,
-   `update-file`, `upload-file`, and absolutely to `move-page`, `delete-page`, and `undelete-page` —
-   never call the last three without an explicit instruction naming the page.
-6. **One revision.** Apply the change with a single `update-page` call, passing the captured
+5. **Red-link gate.** Before asking for approval, classify every link in the draft whose target does
+   not exist:
+   - Find redlinks with `parse-wikitext` on the draft (`class="new"` anchors), or `get-pages` on the
+     link targets. Ignore redlinks already present in the current revision — they are not new.
+   - For each remaining missing target, call `get-links-here`. If any page **other than the one
+     you are editing** links to it, it is **already wanted** — keep it.
+   - Otherwise it is **newly introduced**. Do not keep it by default. List these for the user in a
+     short table — target title, the anchor text, and the section — with a one-line reason each
+     might be worth a future page. For each one the user declines, unlink it (plain text), or point
+     it at an existing page if there is an obvious one (say which).
+   Present this list together with the approval request in step 6, so the user decides once.
+6. **Hard gate — get approval before any write.** Show the user the proposed wikitext (or the diff),
+   the exact edit summary, and the red-link list from step 5, and **wait**. This applies to
+   `create-page`, `update-page`, `update-file`, `upload-file`, and absolutely to `move-page`,
+   `delete-page`, and `undelete-page` — never call the last three without an explicit instruction
+   naming the page.
+7. **One revision.** Apply the change with a single `update-page` call, passing the captured
    `latestId`. If the tool reports a conflict, re-fetch and re-diff; do not retry blindly.
    `mode: "append"`/`"prepend"` is **not idempotent** — a resend after an unclear result appends the
    delta twice. Re-fetch `latestId` to check whether a chunk landed before sending the next.
-7. **Write a specific edit summary.** Name the sections touched and the nature of the change
+8. **Write a specific edit summary.** Name the sections touched and the nature of the change
    ("Servers: replace decommissioned SQL host, flag Backups section out of date"). Never "update
    page".
-8. **Verify explicitly.** Re-fetch the source and confirm each intended change landed; `compare-pages`
+9. **Verify explicitly.** Re-fetch the source and confirm each intended change landed; `compare-pages`
    the old and new revisions and confirm the hunk set is confined to the regions you intended —
    sections you were not asked to touch must be proven **byte-identical (zero hunks)**, not merely
    eyeballed. Then re-fetch with `content: "html"` to check anything render-dependent: list markup,
-   template expansion, and whether links you created are redlinks (`class="new"`) intentionally or
-   by typo.
+   template expansion, and confirm no redlinks appear (`class="new"`) other than the already-wanted
+   ones and the new ones the user approved — an unexpected redlink is usually a typo.
 
 ## Non-negotiable rules
 
@@ -127,7 +142,8 @@ Distilled from that guide:
 ## Reporting back
 
 Finish with a tight report: the wiki and page title, the page URL, the new revision ID, the edit
-summary used, the hunk locations of the change, any redlinks deliberately created, and — separately
+summary used, the hunk locations of the change, redlinks created (split into already-wanted vs
+user-approved new), and — separately
 and explicitly — **every item you left blank or unresolved because it needed a human**. If the edit
 would ideally have been flagged minor, say so.
 

@@ -40,6 +40,14 @@
             "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-track.sh'"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
+          }
+        ]
       }
     ],
     "SessionEnd": [
@@ -51,12 +59,28 @@
             "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-cleanup.sh'"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
+          }
+        ]
       }
     ],
     "PreToolUse": [
       {
         "matcher": "Bash",
         "hooks": []
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
+          }
+        ]
       }
     ],
     "Stop": [
@@ -64,7 +88,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-notify.sh'"
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
           }
         ]
       }
@@ -75,7 +99,27 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-notify.sh'"
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
           }
         ]
       }

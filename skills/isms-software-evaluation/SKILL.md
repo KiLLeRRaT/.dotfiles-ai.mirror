@@ -156,6 +156,39 @@ Go through the draft sentence by sentence:
 Keep it short: file path, evaluation type, counts of 🟨/🟦/🟪 markers, and the 3–5 items most
 worth the reviewer's attention. Do not paste the document into chat.
 
+## Optional: Sandfield wiki page (only when asked)
+
+Albert sometimes asks for a wiki.sandfield.co.nz page for the tool once the evaluation is
+imported into Drive. Model it on an existing tool page (e.g. `Fnm`, `Nvm`, `Pnpm`):
+- Owner: `{{Owner|First.last@sandfield.co.nz}}` (the user-page name). Never hard-code
+  `[[Category:Owner:…]]`, which creates a stray category.
+- Categories: Tools, plus Command-line applications for CLI tools.
+- **Retired tools** (one we've replaced): put `{{Retired|<Replacement>}}` at the top, add
+  `|retired=1` to the `ToolInformationTable` (it stays, but drops out of the to-do categories), and
+  leave out `[[Category:Tools]]` and `[[Category:Command-line applications]]`. Example: `Postman`.
+- A `{{ToolInformationTable}}` with `link`, `ismsEvalLink` (the Google Doc URL; ask for it),
+  `owner` and `lastReviewed`.
+- Sections: Installation, Usage, Security notes, See also.
+
+- **The `ismsEvalLink` in the infobox is the only link to the evaluation.** Do not add a body
+  sentence such as "See the ISMS evaluation of X for the security review."
+- **Windows: always prefer WinGet.** Before writing the Windows install steps, check for a
+  WinGet package. Look in `microsoft/winget-pkgs` under `manifests/<first letter>/<Publisher>/<App>/`,
+  or on winstall.app. If one exists, make `winget install -e --id <Publisher.App>` the first and
+  recommended Windows method. Only then list the alternatives (npm, Scoop, Chocolatey, a release
+  binary). If no WinGet package exists, say so on the page. Read the installer manifest to note
+  where WinGet downloads from (e.g. the vendor's GitHub releases).
+- **Linux: always prefer apt.** Make apt the first and recommended Linux method: the distro
+  package (`sudo apt install <pkg>`) if Debian/Ubuntu ship a current enough one, otherwise the
+  vendor's official apt repository with its key and source lines. List Flatpak, Snap, AppImage,
+  rpm or a release binary only after it. If there is no apt package or repo, say so on the page.
+- The wiki's firewall returns HTTP 403 on save or preview when the text contains `<script>`, or a
+  `curl … install.sh` together with `sh install.sh`. Use placeholders such as `<name>`, and link
+  install scripts instead of showing a download command.
+- An `=` inside a template argument turns it into a named parameter and breaks the template
+  (`{{ic|--flag=value}}` renders "Template:META Error"). Write `{{ic|1=--flag=value}}`. Before
+  saving, preview with `parse-wikitext` and check the output for "META Error".
+
 ## Optional: source-code sweep (only when asked)
 
 For an OSS tool where the user wants assurance against malicious code (as in the LiteLLM

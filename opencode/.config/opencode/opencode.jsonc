@@ -131,7 +131,7 @@
 		"headroom": {
 			"type": "local",
 			"command": ["headroom", "mcp", "serve"],
-			"enabled": true,
+			"enabled": false,
 			"environment": {}
 		}
 	},

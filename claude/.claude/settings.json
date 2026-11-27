@@ -7,7 +7,6 @@
   "permissions": {
     "allow": [
       "mcp__serena__*",
-      "mcp__headroom__*",
       "Bash(rg:*)",
       "Bash(fd:*)",
       "Bash(tmux capture-pane *)",
@@ -22,6 +21,7 @@
       "Bash(git push *)"
     ]
   },
+  "model": "fable",
   "hooks": {
     "SessionStart": [
       {
@@ -58,6 +58,27 @@
         "matcher": "Bash",
         "hooks": []
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-notify.sh'"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-notify.sh'"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
@@ -78,6 +99,12 @@
       "source": {
         "source": "github",
         "repo": "ProfessionalWiki/MediaWiki-MCP-Server"
+      }
+    },
+    "sandfield": {
+      "source": {
+        "source": "git",
+        "url": "git@ssh.dev.azure.com:v3/sandfield/SAL.AI/SAL.AI.Marketplace"
       }
     }
   },
@@ -138,6 +165,11 @@
       ]
     }
   },
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "xhigh"
+    }
+  },
   "agent": "delivery-orchestrator",
   "pluginConfigs": {
     "mediawiki-mcp-server@professional-wiki": {
@@ -146,6 +178,7 @@
       }
     }
   },
+  "tui": "default",
   "voice": {
     "enabled": true,
     "mode": "hold"

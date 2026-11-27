@@ -116,7 +116,7 @@ pick() {
 	data=$(panes)
 	sel=$(
 		{
-			awk -F'|' '$2 == "waiting"' <<<"$data" | sort -t'|' -k3,3n
+			awk -F'|' '$2 == "waiting"' <<<"$data" | sort -t'|' -k3,3nr
 			awk -F'|' '$2 != "waiting"' <<<"$data" | LC_ALL=C sort -t'|' -k5,5 -k6,6n -k7,7n
 		} | awk -F'|' -v now="$now" '
 			{

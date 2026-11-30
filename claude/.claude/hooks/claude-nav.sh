@@ -66,7 +66,7 @@ focus() {
 # One line per Claude pane: id|state|waiting_since|seen|session|window|pane|path
 panes() {
 	tmux list-panes -a -f '#{==:#{@claude},1}' -F \
-		'#{pane_id}|#{@claude_state}|#{@claude_waiting_since}|#{@claude_seen}|#{session_name}|#{window_index}|#{pane_index}|#{pane_current_path}'
+		'#{pane_id}|#{@claude_state}|#{@claude_waiting_since}|#{@claude_seen}|#{session_name}|#{window_index}|#{pane_index}|#{pane_current_path}|#{window_name}|#{pane_title}'
 }
 
 ids_waiting() {
@@ -111,25 +111,38 @@ count() {
 }
 
 pick() {
-	local now data sel
+	local now data sel header
 	now=$(date +%s)
+	header=$(printf '%-7s  %-24s  %-28s  %s' WAIT CLAUDE 'TMUX SESSION:WINDOW' DIRECTORY)
 	data=$(panes)
 	sel=$(
 		{
 			awk -F'|' '$2 == "waiting"' <<<"$data" | sort -t'|' -k3,3nr
 			awk -F'|' '$2 != "waiting"' <<<"$data" | LC_ALL=C sort -t'|' -k5,5 -k6,6n -k7,7n
 		} | awk -F'|' -v now="$now" '
+			function fit(s, w) {
+				if (length(s) > w) return substr(s, 1, w - 1) "…"
+				return sprintf("%-" w "s", s)
+			}
 			{
 				sub(/.*\//, "", $8)
+				t = $10
+				for (i = 11; i <= NF; i++) t = t "|" $i
+				# drop the status glyph (a single non-ASCII first token) Claude puts in the title
+				if (match(t, /^[^ ]+ /)) {
+					tok = substr(t, 1, RLENGTH - 1)
+					if (length(tok) == 1 && tok !~ /^[ -~]$/) t = substr(t, RLENGTH + 1)
+				}
 				if ($2 == "waiting") {
 					s = now - $3
 					age = s < 60 ? s "s" : s < 3600 ? int(s / 60) "m" : int(s / 3600) "h"
-					printf "%s\t🔔 %-4s  %s  %s:%s\n", $1, age, $8, $5, $6
+					lead = sprintf("🔔 %-4s", age)
 				} else {
-					printf "%s\t         %s  %s:%s\n", $1, $8, $5, $6
+					lead = "       "
 				}
+				printf "%s\t%s  %s  %s  %s\n", $1, lead, fit(t, 24), fit($5 ":" $6 " " $9, 28), $8
 			}' |
-			fzf --reverse --delimiter '\t' --with-nth 2.. \
+			fzf --reverse --header "$header" --delimiter '\t' --with-nth 2.. \
 				--preview 'tmux capture-pane -ep -t {1} -S -30' --preview-window 'right,60%,follow'
 	) || return 0
 	[[ -n $sel ]] && focus "${sel%%$'\t'*}"

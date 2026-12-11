@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-track.sh'"
+            "command": "f=\"$HOME/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-track.sh\"; [ -f \"$f\" ] && bash \"$f\" || true"
           }
         ]
       },
@@ -56,7 +56,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-cleanup.sh'"
+            "command": "f=\"$HOME/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-cleanup.sh\"; [ -f \"$f\" ] && bash \"$f\" || true"
           }
         ]
       },

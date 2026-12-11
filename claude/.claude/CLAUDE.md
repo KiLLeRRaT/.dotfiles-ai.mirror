@@ -135,5 +135,19 @@ tangents, I will ask for it.
 - I don't want many many pages of text walls when I ask simple questions.  If I want a full
 plan, then sure.
 
+# Commands I copy and paste
+I run Claude Code with `/tui classic` and copy via tmux/OSC 52. Lines that wrap on screen get a
+hard newline when copied, which breaks the command in my terminal.
+- Every command I might paste goes in a fenced code block, never inline in prose or tables.
+- No line in a pasteable block may exceed 80 characters, including any indentation.
+- Break long commands with a line continuation at a safe token boundary (between arguments, before
+  `&&` or `|`) with `\` for bash/zsh. Indent continuation lines by 2 spaces.
+- PowerShell: no continuations or here-strings. Give short, complete one-line statements, one per
+  code block if they depend on each other.
+- Never break inside a quoted string, URL, path or secret reference. If one token is itself over
+  ~75 characters, put it in a variable on its own line first (`url='...'`) or shorten the command
+  (relative path, `cd` first in a separate step).
+- Long one-off scripts (heredocs, multi-line SQL) are fine as long as each line obeys the limit.
+
 
 @RTK.md

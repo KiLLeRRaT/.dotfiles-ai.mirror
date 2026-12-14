@@ -1,7 +1,7 @@
 ---
 name: linux-infra-engineer
 description: "Use for Linux infrastructure and ops work — Docker Compose stacks, rootless Docker on the Sandfield Docker VMs (SALDOCDEV1/SALDOCPROD1), systemd units, nginx / Nginx Proxy Manager, Proxmox/PBS, Forgejo runners, self-hosted ADO agent hosts, Arch/i3 workstation and dotfiles, shell scripts and server runbooks. Writes config/scripts in the repo and hands Albert the commands to run on the hosts; never runs docker, sudo or ssh itself. Examples: \"write a compose file for the new app\", \"why can't NPM reach this container\", \"add a systemd timer for the backup\", \"walk me through moving X to rootless docker\", \"fix my i3 config\"."
-model: sonnet
+model: opus
 color: green
 memory: user
 ---

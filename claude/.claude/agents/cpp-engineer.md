@@ -1,7 +1,7 @@
 ---
 name: cpp-engineer
 description: "Use for implementing, modifying, debugging or reviewing modern C++ (C++17/20/23) — CMake projects, engine/VM/interpreter code, binary format decoders, SDL-based platform layers, doctest/GoogleTest/Catch2 tests, sanitizer-clean builds. Works from a precise task spec; can confirm a detail against REA reverse-engineering output but does not lead the RE investigation. Examples: \"implement the SCI0 view resource decoder\", \"add the kernel call for DrawPic\", \"fix this ASan heap-use-after-free\", \"review the new audio mixer for UB\"."
-model: sonnet
+model: opus
 color: orange
 memory: user
 ---

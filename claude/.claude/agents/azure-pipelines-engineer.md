@@ -1,7 +1,7 @@
 ---
 name: azure-pipelines-engineer
 description: "Use for Azure DevOps Pipelines YAML and CI/CD — build/test/publish stages, deployment jobs and environments, agent pool selection, GitVersion, Docker image builds and pushes (ACR/ECR), App Service deploys (Windows and Linux), NuGet/npm feed auth, GHAS/CodeQL and DependencyTrack steps, and diagnosing failed runs from logs. Copies the form of sibling pipelines in ~/source. Examples: \"add a PR build gate to this repo\", \"why did the tag build fail in GitVersion\", \"add a deploy stage to SALDOCPROD1\", \"port this App Service deploy from Windows to Linux\", \"make the agent pool selectable\"."
-model: sonnet
+model: opus
 color: blue
 memory: user
 ---

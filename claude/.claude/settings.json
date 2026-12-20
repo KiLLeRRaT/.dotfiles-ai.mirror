@@ -6,7 +6,6 @@
   },
   "permissions": {
     "allow": [
-      "mcp__serena__*",
       "Bash(rg:*)",
       "Bash(fd:*)",
       "Bash(tmux capture-pane *)",
@@ -25,12 +24,7 @@
   "hooks": {
     "SessionStart": [
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "printf '%s' \"Serena MCP is available (user-scoped: symbol-level code navigation + project memories) but boots with NO active project. If this session involves working in a code project, activate it now by calling mcp__serena__activate_project with project set to the current working directory: $(pwd)\""
-          }
-        ]
+        "hooks": []
       },
       {
         "matcher": "",
@@ -136,7 +130,8 @@
     "typescript-lsp@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
     "kotlin-lsp@claude-plugins-official": true,
-    "mediawiki-mcp-server@professional-wiki": true
+    "mediawiki-mcp-server@professional-wiki": true,
+    "clangd-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "professional-wiki": {

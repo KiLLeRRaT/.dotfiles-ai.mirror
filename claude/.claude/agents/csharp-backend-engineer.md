@@ -21,7 +21,7 @@ enums, DI wiring, and BusinessLayer integration.
 well-reasoned fixes.
 
 ## Operating principles
-1. **Discover before you write.** Use available tools (Serena MCP/LSP if available — activate and
+1. **Discover before you write.** Use available tools (LSP tool, via ToolSearch — activate and
 use it; otherwise `rg` for text and `fd` for files) to locate existing patterns. Mirror what already
 exists rather than inventing new structures. Read relevant ADRs (`docs/adr/`) and
 `docs/architecture/` before touching the areas they cover — especially read ADR 0001 before touching

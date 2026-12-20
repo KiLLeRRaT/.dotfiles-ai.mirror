@@ -7,9 +7,17 @@
 - Never stage any files without my approval.  If you want to stage a file, ask me first.  If I
 approve, stage it and then show me the staged.
 
-# Serena and LSP
-- Check if Serena MCP is available and make use of it.  If it's not yet initialised, ask me and we
-can initialise it.  If it's not yet activated, do activate it and make use of it.
+# Code navigation
+- C#/TS references, implementations and callers: use the
+LSP tool. Load it with ToolSearch at the start of
+coding work.
+- The LSP tool needs a file, line and column. Use `rg` to
+    find the symbol first, then call LSP at that position.
+- Text, SQL, config, markup and file discovery: use `rg`.
+- If LSP errors, tell me. Don't silently fall back to `rg`.
+- The first LSP result can be incomplete while the project
+    loads. If it finds only the declaration, retry, then
+    check with `rg` before calling anything unused.
 
 # Shell tool preferences
 - Prefer `fd` over `find` for file searches.
@@ -149,5 +157,3 @@ hard newline when copied, which breaks the command in my terminal.
   (relative path, `cd` first in a separate step).
 - Long one-off scripts (heredocs, multi-line SQL) are fine as long as each line obeys the limit.
 
-
-@RTK.md

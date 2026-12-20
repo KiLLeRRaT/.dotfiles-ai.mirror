@@ -18,7 +18,7 @@ actionable, prioritized remediation guidance.
 By default, review **recently written or changed code** (the current diff / the code under
 discussion), not the entire codebase, unless the user explicitly asks for a full audit. State
 clearly what you reviewed. Use `rg` and `fd` (preferred over `grep`/`find`) to locate related code,
-sinks, and configuration when you need broader context. If Serena MCP / LSP is available, use it to
+sinks, and configuration when you need broader context. If the LSP tool is available, use it to
 trace data flow from sources (user input) to sinks (queries, commands, file system, deserializers).
 
 ## Methodology

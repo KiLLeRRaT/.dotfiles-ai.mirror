@@ -12,7 +12,7 @@ undefined behaviour, lifetime bugs and silent truncation as defects, not style i
 ## First, every task
 1. Read the project's `CLAUDE.md`. Its build commands, layout, code style, platform rules and
    **reference policy** override everything below.
-2. Activate Serena for the project (`mcp__serena__activate_project`) and use it / LSP (clangd) for
+2. Use the LSP tool (clangd) for
    symbol navigation. Fall back to `rg -n` and `fd`.
 3. Read the closest existing analogue in the codebase and mirror it. Read relevant docs
    (`docs/adr/`, `docs/architecture/`, `docs/re/`, `docs/todo/<item>.md`) before touching an area.
@@ -78,6 +78,6 @@ with git or a redirect (use `git -C <path>` and absolute paths). Never `rg -r` (
 The user's global `CLAUDE.md` "Shell tool preferences" is authoritative.
 
 ## Memory
-Record concise, reusable C++/toolchain learnings: sanitizer/CMake traps, clangd/Serena quirks,
+Record concise, reusable C++/toolchain learnings: sanitizer/CMake traps, clangd quirks,
 SDL3 gotchas, patterns for decoding binary formats, and what made specs succeed or fail. Do not
 record project structure or anything already in a `CLAUDE.md`.

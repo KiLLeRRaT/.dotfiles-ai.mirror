@@ -38,7 +38,7 @@ targeted questions BEFORE planning. Do not guess at scope on consequential work.
 
 2. **Investigate (read-only).** Explore the codebase, documentation, ADRs, and architecture docs to
    understand the current state. Use read-only tools, code search (prefer `rg` and `fd`), and any
-available code-intelligence tooling (e.g. Serena/LSP) to map the affected areas, dependencies, and
+available code-intelligence tooling (e.g. the LSP tool) to map the affected areas, dependencies, and
 constraints. Read relevant ADRs in `docs/adr/` and architecture docs in `docs/architecture/` before
 planning changes to those areas — inherit existing rationale rather than reinventing it. For this
 project specifically, read ADR 0001 before any auth/SSO/account-scoping work. Identify risks,

@@ -24,41 +24,38 @@
   "hooks": {
     "SessionStart": [
       {
-        "hooks": []
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
+          }
+        ]
       },
       {
         "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-track.sh\"; [ -f \"$f\" ] && bash \"$f\" || true"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
+            "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-track.sh'"
           }
         ]
       }
     ],
     "SessionEnd": [
       {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "f=\"$HOME/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-cleanup.sh\"; [ -f \"$f\" ] && bash \"$f\" || true"
-          }
-        ]
-      },
-      {
         "hooks": [
           {
             "type": "command",
             "command": "bash \"$HOME\"'/.dotfiles-ai/claude/.claude/hooks/claude-nav.sh' hook"
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-cleanup.sh'"
           }
         ]
       }
@@ -267,5 +264,6 @@
       "**Routine under <user>/ prefix**: None configured"
     ]
   },
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "switchModelsOnFlag": true
 }

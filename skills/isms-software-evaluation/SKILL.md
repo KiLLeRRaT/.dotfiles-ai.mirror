@@ -33,6 +33,8 @@ This document is audit evidence for ISO 27001 (A.5.19–A.5.23). A wrong "fact" 
      a trust-centre document behind NDA/login).
    Then list every marker in the **Review checklist** at the top, as Markdown task items with
    the colour tile kept: `- [ ] 🟨 Section — what to check`.
+8. **Not applicable beats a made-up answer.** A section that does not apply to this tool gets
+   one line, "Not applicable — [reason]", and nothing else (see step 1).
 
 ## Inputs
 
@@ -54,6 +56,23 @@ From the URLs, decide one of: **SaaS**, **Self-hosted** (we run the vendor's sof
 "Not applicable — [reason]" (see existing evaluations: Gitleaks = local app, ExcelDataReader =
 library, Cursor = SaaS, LiteLLM = self-hosted). Library/framework sections (Security
 Implications → Code) are filled for libraries and for anything with a public repo.
+
+A section, sub-heading or question prompt is **not applicable** when it asks about something
+this tool or supplier does not have: a vendor organisation, a hosted service, Sandfield data
+held by the supplier, a published package, a public repo. Write
+`Not applicable — [one-line reason]` and stop:
+
+- **No substitute answer.** Do not add the nearest equivalent, an "except for…", or facts
+  about something else, e.g. GitHub stars under Vendor Reviews, network behaviour under Data
+  Protection, document update dates under "How often does [Tool] get published?". If a related
+  fact matters, put it in a section where it does apply.
+- **No citation or marker needed**, and no Review checklist entry.
+- When a whole section is not applicable, the one line replaces its table or question bullets.
+  When only one bullet is, that bullet gets it.
+- Do not research a section you have already ruled not applicable.
+
+Not applicable is not a way out of a section that does apply. If you are unsure, it applies:
+nothing found is absence of evidence (rule 4), and unknown or unchecked gets a marker (rule 7).
 
 ### 2. Gather evidence (parallel where independent)
 
@@ -130,7 +149,8 @@ For comparable past evaluations, the Drive folder is searchable with the Google 
 - Copy `template.md` (next to this file). Keep every template heading, in order, replacing
   `[Supplier]`, `[Tool]` and the date. For OSS with no company, Supplier = the GitHub org or
   project name (e.g. "Gitleaks / Gitleaks").
-- Inapplicable sections stay, with "Not applicable — [one-line reason]". Never delete a heading.
+- Inapplicable sections stay, with "Not applicable — [one-line reason]" as their only content
+  (step 1). Never delete a heading.
 - Remove the `<!-- guidance -->` comments.
 - Plain, short sentences. NZ/UK spelling. No marketing language copied as fact.
 - All dates (title, body, Sources) use `d MMM yyyy`, e.g. `18 Nov 2026`. Title date is today.
@@ -150,6 +170,8 @@ Go through the draft sentence by sentence:
   source.
 - Every marker appears in the Review checklist; checklist count matches the body.
 - No recommendation or risk rating slipped in.
+- Each "Not applicable" is one line with nothing after it. A section answered with a stand-in
+  for what its heading asks becomes "Not applicable".
 
 ### 6. Report back
 
